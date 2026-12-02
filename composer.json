@@ -1,6 +1,10 @@
 {
     "name": "pushinbr/pam-native-observability",
     "description": "Vendor-neutral telemetry and a native Sentry exporter (crashes, ANRs, NDK, PHP errors) for PAM Native.",
+    "homepage": "https://pamphp.com/packages/native-observability/",
+    "support": {
+        "docs": "https://pamphp.com/packages/native-observability/"
+    },
     "type": "pam-native-plugin",
     "keywords": [
         "pam-native",
