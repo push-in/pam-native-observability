@@ -17,6 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         php: ['8.5']
+        dependencies: [highest, lowest]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -29,12 +30,22 @@ jobs:
       - name: Validate package metadata
         run: composer validate --strict --no-check-lock
       - name: Preflight locked dependencies
+        if: matrix.dependencies == 'highest'
         run: composer install --dry-run --prefer-dist --no-interaction --no-progress
       - name: Install locked dependencies
+        if: matrix.dependencies == 'highest'
         run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Install the lowest allowed dependencies
+        if: matrix.dependencies == 'lowest'
+        run: composer update --prefer-lowest --prefer-dist --no-interaction --no-progress
       - name: Run package contracts
+        if: matrix.dependencies == 'highest'
         run: |
           composer check
+      # PHPStan runs on the locked set only: the lowest set resolves an older PHPStan.
+      - name: Run package contracts with the lowest dependencies
+        if: matrix.dependencies == 'lowest'
+        run: composer test
 
   collector:
     runs-on: ubuntu-24.04
